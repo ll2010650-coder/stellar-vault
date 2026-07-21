@@ -1,0 +1,172 @@
+/* ============================================================
+ * glass.css — 玻璃拟态设计系统（极简重做版）
+ * 在 cosmos.css 之后加载，统一表面质感
+ * 已删除：shimmer 扫光、冷凝水珠、文字发光、彩色边框、多层 inset
+ * 原则：单层柔和阴影、ghost 按钮、下划线输入框、暖白唯一强调色
+ * ============================================================ */
+
+:root {
+    /* 玻璃材质令牌 */
+    --glass-bg: rgba(10, 13, 20, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); /* 仅一层极柔和阴影 */
+    --glass-blur: blur(24px);
+    --glass-hover-bg: rgba(255, 255, 255, 0.06);
+    --text-ghost: rgba(255, 255, 255, 0.55);        /* ghost 按钮文字 */
+    --input-line: rgba(255, 255, 255, 0.12);        /* 输入框底部线 */
+    --input-line-focus: rgba(255, 255, 255, 0.4);   /* focus 时的线 */
+}
+
+/* ---------- 玻璃面板基类 ----------
+ * 深色半透明底 + 24px 模糊 + 1px 微边框 + 单层柔和阴影 */
+.glass-panel,
+.panel,
+.modal-box,
+.toolbar,
+.overflow-menu,
+.lock-box,
+.context-menu,
+.toast {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+/* ---------- ghost 按钮 ----------
+ * 透明底 + 55% 白文字；hover 仅背景微亮 + 文字变亮
+ * 无发光、无扫光；active scale(0.98) */
+.glass-button,
+.text-btn {
+    background: transparent;
+    color: var(--text-ghost);
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    transition: background 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+}
+.glass-button:hover,
+.text-btn:hover {
+    background: var(--glass-hover-bg);
+    color: var(--text-primary);
+}
+.glass-button:active,
+.text-btn:active {
+    transform: scale(0.98);
+}
+/* 强调按钮（保存/确认等）：暖白文字，无彩色 */
+.text-btn.accent {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+.text-btn.accent:hover { background: rgba(255, 255, 255, 0.14); }
+/* 危险按钮：淡红文字 */
+.text-btn.danger-text,
+.danger-text {
+    color: var(--danger-text);
+}
+.text-btn.danger-text:hover { background: rgba(255, 120, 120, 0.08); }
+.text-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* 面板底部一排 ghost 文字按钮均分 */
+.panel-footer .text-btn { flex: 1; text-align: center; }
+
+/* ---------- 玻璃输入框 ----------
+ * 无边框，底部 1px 细线；focus 时线变亮（非蓝光条） */
+.glass-input,
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--input-line);
+    border-radius: 0;
+    padding: 8px 2px;
+    transition: border-color 300ms var(--ease);
+}
+.glass-input:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+    border-bottom-color: var(--input-line-focus);
+}
+input::placeholder,
+textarea::placeholder { color: var(--text-faint); }
+select option { background: #0a0d14; }
+
+/* 搜索框例外：无边框玻璃 pill（无线无框） */
+.search-wrap input {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    transition: background 300ms var(--ease);
+}
+.search-wrap input:focus { background: rgba(255, 255, 255, 0.09); }
+
+/* ---------- 视图 tab（同步弹窗复用） ---------- */
+.sync-tabs .view-tab { border-radius: 8px; }
+
+/* ---------- 滑块（密码长度）：极简细轨 ---------- */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 2px;
+    border-radius: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 0;
+    border: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(235, 240, 250, 0.9);
+    cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(235, 240, 250, 0.9);
+    cursor: pointer;
+    border: none;
+}
+
+/* ---------- 复选框 ---------- */
+input[type="checkbox"] {
+    accent-color: rgba(235, 240, 250, 0.85);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+/* ---------- 滚动条：极细 ---------- */
+.panel-body::-webkit-scrollbar,
+.modal-box::-webkit-scrollbar,
+.import-log::-webkit-scrollbar { width: 3px; }
+.panel-body::-webkit-scrollbar-thumb,
+.modal-box::-webkit-scrollbar-thumb,
+.import-log::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+}
+
+/* ---------- 移动端：降低模糊半径省性能 ---------- */
+@media (max-width: 640px) {
+    .glass-panel,
+    .panel,
+    .modal-box,
+    .toolbar,
+    .overflow-menu,
+    .lock-box,
+    .context-menu {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+}

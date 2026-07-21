@@ -1,0 +1,26 @@
+{
+    "name": "星辰密码本",
+    "short_name": "StellarVault",
+    "description": "纯本地密码管理器——每个账号密码对应一颗星辰，相同密码连成星座",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#04060b",
+    "theme_color": "#070a12",
+    "lang": "zh-CN",
+    "icons": [
+        {
+            "src": "icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "maskable"
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- StellarVault 图标：近黑深空 + 极简白星 + 淡蓝星座连线 -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#070a12"/>
+      <stop offset="100%" stop-color="#04060b"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dbe6ff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#dbe6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- 圆角方形背景（maskable 安全区内） -->
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- 星座连线（极淡蓝白） -->
+  <g stroke="rgba(180,200,235,0.35)" stroke-width="3">
+    <line x1="256" y1="216" x2="150" y2="330"/>
+    <line x1="256" y1="216" x2="362" y2="330"/>
+    <line x1="150" y1="330" x2="362" y2="330"/>
+  </g>
+  <!-- 小伴星 -->
+  <circle cx="150" cy="330" r="11" fill="#cdd8ff"/>
+  <circle cx="362" cy="330" r="11" fill="#ffe8c8"/>
+  <!-- 主星光晕 -->
+  <circle cx="256" cy="216" r="100" fill="url(#glow)"/>
+  <!-- 主星（极简四角衍射星形，暖白） -->
+  <path fill="rgba(235,240,250,0.95)" d="M256 126 L272 200 L346 216 L272 232 L256 306 L240 232 L166 216 L240 200 Z"/>
+  <circle cx="256" cy="216" r="16" fill="#ffffff"/>
+</svg>
